@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aureleo Capital - Search Fund in Western Canada</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fafafa;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #fff;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a3a52;
+            letter-spacing: -0.5px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #1a3a52;
+            font-weight: 600;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a3a52 0%, #2d5a7b 100%);
+            color: #fff;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .hero-tagline {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            background-color: #f39c12;
+            color: #fff;
+            padding: 0.85rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button:hover {
+            background-color: #e67e22;
+        }
+
+        /* About Section */
+        .about {
+            padding: 4rem 2rem;
+            background-color: #fff;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: #1a3a52;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            color: #555;
+        }
+
+        /* Values Section */
+        .values {
+            padding: 4rem 2rem;
+            background-color: #f5f5f5;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .value-card {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .value-card h3 {
+            font-size: 1.4rem;
+            color: #1a3a52;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .value-icon {
+            width: 36px;
+            height: 36px;
+            background-color: #f39c12;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .value-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Investment Thesis */
+        .thesis {
+            padding: 4rem 2rem;
+            background-color: #fff;
+        }
+
+        .thesis-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .thesis-intro {
+            font-size: 1.05rem;
+            color: #555;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .verticals {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .vertical {
+            background-color: #f9f9f9;
+            padding: 1.5rem;
+            border-left: 4px solid #f39c12;
+            border-radius: 4px;
+        }
+
+        .vertical h4 {
+            color: #1a3a52;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .vertical p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Founder Section */
+        .founder {
+            padding: 4rem 2rem;
+            background-color: #f5f5f5;
+        }
+
+        .founder-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .founder-image {
+            background: linear-gradient(135deg, #1a3a52, #2d5a7b);
+            width: 250px;
+            height: 250px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .founder-bio h3 {
+            font-size: 1.6rem;
+            color: #1a3a52;
+            margin-bottom: 0.3rem;
+        }
+
+        .founder-title {
+            color: #f39c12;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .founder-bio p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        /* Process Section */
+        .process {
+            padding: 4rem 2rem;
+            background-color: #fff;
+        }
+
+        .process-timeline {
+            max-width: 900px;
+            margin: 2rem auto 0;
+            position: relative;
+        }
+
+        .process-step {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding-left: 1rem;
+        }
+
+        .step-number {
+            background-color: #f39c12;
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .step-content h4 {
+            color: #1a3a52;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .step-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #1a3a52 0%, #2d5a7b 100%);
+            color: #fff;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 800px;
+            margin: 2rem auto 0;
+        }
+
+        .contact-item {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 6px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-item h4 {
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .contact-item p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f2333;
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .founder-container {
+                grid-template-columns: 1fr;
+            }
+
+            .founder-image {
+                width: 100%;
+                max-width: 250px;
+                margin: 0 auto;
+            }
+
+            .process-step {
+                grid-template-columns: 60px 1fr;
+                gap: 1rem;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            nav ul {
+                gap: 0.5rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">Aureleo Capital</div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#values">Values</a></li>
+                <li><a href="#thesis">Investment Thesis</a></li>
+                <li><a href="#founder">Founder</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Building the future of Western Canada through thoughtful acquisition</h1>
+            <p class="hero-tagline">Aureleo Capital acquires and operates profitable businesses with purpose.</p>
+            <p>We seek operators and investors who believe in long-term value creation, operational excellence, and stewardship of meaningful enterprises.</p>
+            <a href="#contact" class="cta-button">Get in Touch</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">About Aureleo Capital</h2>
+            <div class="about-content">
+                <p>Aureleo Capital is a search fund based in Western Canada, focused on acquiring and operating small-to-medium sized businesses with strong fundamentals and meaningful impact in their communities.</p>
+                <p>Our approach combines rigorous financial analysis with hands-on operational excellence. We don't deploy financial engineering tactics. We deploy people, process improvement, and genuine stewardship.</p>
+                <p>We believe the best acquisitions happen when the founder, operator, and investor align on vision, values, and long-term commitment. This is how we build lasting value.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values" id="values">
+        <div class="container">
+            <h2 class="section-title">Our Core Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <h3>
+                        <div class="value-icon">→</div>
+                        Operating Rigor
+                    </h3>
+                    <p>We bring operational discipline rooted in a decade of deal experience across healthcare, technology, and skilled trades. Not theory. Tested playbooks.</p>
+                </div>
+                <div class="value-card">
+                    <h3>
+                        <div class="value-icon">✓</div>
+                        Stewardship
+                    </h3>
+                    <p>Your business is not a financial engineering opportunity. It's a legacy. We commit to preserving what makes it special while driving growth and scale.</p>
+                </div>
+                <div class="value-card">
+                    <h3>
+                        <div class="value-icon">🎯</div>
+                        Community Focus
+                    </h3>
+                    <p>We invest in Western Canada because we're committed to the region. We hire locally, partner with local experts, and build with community in mind.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Thesis Section -->
+    <section class="thesis" id="thesis">
+        <div class="container">
+            <h2 class="section-title">Investment Thesis</h2>
+            <div class="thesis-content">
+                <p class="thesis-intro">We focus on three interconnected verticals where Western Canada's economic tailwinds align with operator expertise and meaningful opportunity for value creation:</p>
+                
+                <div class="verticals">
+                    <div class="vertical">
+                        <h4>Software & Technology (SaaS)</h4>
+                        <p>Profitable, founder-led vertical software companies with recurring revenue and opportunities for operational scaling, customer retention, and geographic expansion.</p>
+                    </div>
+                    <div class="vertical">
+                        <h4>Skilled Trades & Services</h4>
+                        <p>Quality service businesses (HVAC, plumbing, electrical, logistics, construction services) experiencing growth from infrastructure investment and labor shortages.</p>
+                    </div>
+                    <div class="vertical">
+                        <h4>Healthcare Services</h4>
+                        <p>Physical therapy clinics, specialty medical services, and healthcare operations benefiting from aging demographics and capacity constraints in Western Canada.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founder Section -->
+    <section class="founder" id="founder">
+        <div class="container">
+            <h2 class="section-title">Meet the Founder</h2>
+            <div class="founder-container">
+                <div class="founder-image">
+                    [Founder Photo]
+                </div>
+                <div class="founder-bio">
+                    <h3>Vikram Vaid</h3>
+                    <p class="founder-title">Principal & Founder, Aureleo Capital</p>
+                    <p>Vikram brings a decade of financial and operational experience across 25+ transactions spanning healthcare platforms, SaaS businesses, skilled trades, and consumer services.</p>
+                    <p>His background in rigorous financial due diligence, combined with deep relationships in Western Canadian business communities, positions Aureleo to identify and acquire high-quality acquisition targets.</p>
+                    <p>Vikram is committed to Western Canada and its future. He's based in Calgary and actively engaged in the regional business ecosystem. When Aureleo acquires a business, he commits fully to its success for 5-6 years.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process">
+        <div class="container">
+            <h2 class="section-title">Our Acquisition Process</h2>
+            <div class="process-timeline">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Search & Sourcing</h4>
+                        <p>We systematically identify and reach out to businesses matching our criteria across our three target verticals in Western Canada.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Diligence & Evaluation</h4>
+                        <p>Rigorous financial, operational, and market analysis. We understand both the numbers and the business fundamentals.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Acquisition & Integration</h4>
+                        <p>Fair deal terms, smooth transition, and full operational commitment. Your business becomes our priority from day one.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Value Creation & Growth</h4>
+                        <p>5-6 year hold period focused on operational excellence, team development, and strategic growth. Exit aligned with investor and stakeholder interests.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>Let's Connect</h2>
+            <p>Whether you're a founder considering a transition, an investor interested in learning more, or a business partner, we'd love to hear from you.</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h4>Email</h4>
+                    <p>Vikram@aureleocapital.com</p>
+                </div>
+                <div class="contact-item">
+                    <h4>Phone</h4>
+                    <p>365-880-4514</p>
+                </div>
+                <div class="contact-item">
+                    <h4>Location</h4>
+                    <p>Western Canada</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Aureleo Capital. All rights reserved.</p>
+        <p>Private & Confidential | Do Not Distribute</p>
+    </footer>
+</body>
+</html>
